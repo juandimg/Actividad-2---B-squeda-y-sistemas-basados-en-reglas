@@ -1,0 +1,97 @@
+# Nombres de los nodos (destinos)
+nodes = {
+    'A': 'Centro Histórico', 'B': 'Parque Nacional', 'C': 'Museo de Oro',
+    'D': 'Zona Rosa', 'E': 'Plaza de Bolívar', 'F': 'La Candelaria',
+    'G': 'Jardín Botánico', 'H': 'Aeropuerto', 'I': 'Terminal de Buses',
+    'J': 'Biblioteca Virgilio Barco', 'K': 'Centro Comercial Andino',
+    'L': 'Estadio El Campín', 'M': 'U. Nacional', 'N': 'Corferias',
+    'O': 'Maloka', 'P': 'Planetario Distrital', 'Q': 'Monserrate',
+    'R': 'U. Javeriana', 'S': 'Parque 93', 'T': 'Portal Tunal',
+    'U': 'Portal Suba', 'V': 'Portal Eldorado', 'W': 'Portal 80',
+    'X': 'Portal Norte', 'Y': 'Portal Américas', 'Z': 'Portal del Sur',
+    'AA': 'Portal Usme', 'AB': 'Portal de las Américas', 'AC': 'Portal del 20 de Julio',
+    'AD': 'Portal Dorado', 'AE': 'Portal de la 127', 'AF': 'Portal de la Calle 127',
+    'AG': 'Portal de la Calle 170', 'AH': 'Portal de la Calle 170',
+    'AI': 'Portal del Restrepo', 'AJ': 'Portal de la 26', 'AK': 'Portal de la 19',
+    'AL': 'Portal del Tunal', 'AM': 'Portal de la 170', 'AN': 'Portal del Portal',
+    'AO': 'Portal del Portal 80', 'AP': 'Portal del 80', 'AQ': 'Portal de la 100',
+    'AR': 'Portal de la 145', 'AS': 'Portal de la 175', 'AT': 'Portal de la 180',
+    'AU': 'Portal de la 190', 'AV': 'Portal de la 200', 'AW': 'Portal de la 220',
+    'AX': 'Portal de la 240', 'AY': 'Portal de la 260', 'AZ': 'Portal de la 280'
+}
+
+# Aristas del grafo con costos (costo_pesos, tiempo_minutos)
+edges = [
+    # Zona centro-norte
+    ('A', 'B', {'costo': 2000, 'tiempo': 10}),
+    ('A', 'C', {'costo': 3500, 'tiempo': 25}),
+    ('B', 'D', {'costo': 2500, 'tiempo': 15}),
+    ('C', 'E', {'costo': 2200, 'tiempo': 12}),
+    ('A', 'F', {'costo': 1800, 'tiempo': 8}),
+    ('F', 'E', {'costo': 1500, 'tiempo': 7}),
+    ('E', 'P', {'costo': 2000, 'tiempo': 10}),
+    ('Q', 'E', {'costo': 5000, 'tiempo': 40}),
+    ('B', 'L', {'costo': 3000, 'tiempo': 20}),
+    ('M', 'L', {'costo': 1500, 'tiempo': 8}),
+    ('N', 'M', {'costo': 2800, 'tiempo': 15}),
+    ('N', 'O', {'costo': 3200, 'tiempo': 18}),
+    ('O', 'J', {'costo': 2000, 'tiempo': 10}),
+    ('J', 'V', {'costo': 2500, 'tiempo': 15}),
+    ('D', 'S', {'costo': 3500, 'tiempo': 25}),
+    ('S', 'K', {'costo': 1500, 'tiempo': 10}),
+    ('K', 'R', {'costo': 2000, 'tiempo': 12}),
+    
+    # Conexiones con los portales
+    ('T', 'U', {'costo': 5000, 'tiempo': 35}),
+    ('U', 'V', {'costo': 6000, 'tiempo': 45}),
+    ('V', 'W', {'costo': 4500, 'tiempo': 30}),
+    ('W', 'X', {'costo': 5500, 'tiempo': 40}),
+    ('X', 'Y', {'costo': 7000, 'tiempo': 50}),
+    ('Y', 'Z', {'costo': 8000, 'tiempo': 60}),
+    ('Z', 'AA', {'costo': 6500, 'tiempo': 45}),
+    ('AA', 'AC', {'costo': 4000, 'tiempo': 30}),
+    ('AC', 'T', {'costo': 2500, 'tiempo': 15}),
+    ('AB', 'Y', {'costo': 1000, 'tiempo': 5}),
+    ('AD', 'V', {'costo': 1500, 'tiempo': 8}),
+    ('AD', 'AJ', {'costo': 2000, 'tiempo': 10}),
+    ('AE', 'K', {'costo': 3000, 'tiempo': 20}),
+    ('AF', 'AE', {'costo': 1500, 'tiempo': 10}),
+    ('AG', 'AH', {'costo': 1000, 'tiempo': 5}),
+    ('AH', 'AG', {'costo': 1000, 'tiempo': 5}), # Conexión bidireccional
+    ('AI', 'Z', {'costo': 2500, 'tiempo': 15}),
+    ('AJ', 'C', {'costo': 3000, 'tiempo': 20}),
+    ('AK', 'F', {'costo': 2000, 'tiempo': 10}),
+    ('AL', 'T', {'costo': 1500, 'tiempo': 8}),
+    ('AM', 'AG', {'costo': 2000, 'tiempo': 12}),
+    ('AN', 'AK', {'costo': 1000, 'tiempo': 5}),
+    ('AO', 'W', {'costo': 1500, 'tiempo': 10}),
+    ('AP', 'W', {'costo': 1000, 'tiempo': 5}),
+    ('AQ', 'S', {'costo': 2500, 'tiempo': 15}),
+    ('AR', 'D', {'costo': 3000, 'tiempo': 20}),
+    ('AS', 'K', {'costo': 3500, 'tiempo': 25}),
+    ('AT', 'B', {'costo': 4000, 'tiempo': 30}),
+    ('AU', 'R', {'costo': 4500, 'tiempo': 35}),
+    ('AV', 'S', {'costo': 5000, 'tiempo': 40}),
+    ('AW', 'M', {'costo': 5500, 'tiempo': 45}),
+    ('AX', 'N', {'costo': 6000, 'tiempo': 50}),
+    ('AY', 'O', {'costo': 6500, 'tiempo': 55}),
+    ('AZ', 'P', {'costo': 7000, 'tiempo': 60}),
+    ('P', 'Q', {'costo': 3000, 'tiempo': 20}),
+    ('G', 'H', {'costo': 10000, 'tiempo': 80}),
+    ('H', 'I', {'costo': 8000, 'tiempo': 60}),
+    ('I', 'J', {'costo': 4000, 'tiempo': 25}),
+    ('H', 'V', {'costo': 2500, 'tiempo': 15}),
+    ('D', 'Q', {'costo': 6000, 'tiempo': 50}),
+    ('T', 'AA', {'costo': 3000, 'tiempo': 20}),
+    ('U', 'X', {'costo': 4500, 'tiempo': 30}),
+    ('W', 'Y', {'costo': 3500, 'tiempo': 25}),
+    ('Z', 'I', {'costo': 4000, 'tiempo': 30}),
+    ('X', 'G', {'costo': 5000, 'tiempo': 40})
+]
+
+# Presupuestos predefinidos para las reglas
+budgets = {
+    'bajo': 5000,
+    'medio': 10000,
+    'alto': 20000
+}
