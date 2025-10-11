@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Encontrada</title>
+    <style>
+        /* ... (tus estilos CSS completos) ... */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        h1, h2, h3 {
+            color: #4CAF50;
+            text-align: center;
+        }
+
+        .route-details {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .route-details p {
+            margin: 5px 0;
+        }
+
+        .route-details hr {
+            border-top: 1px solid #eee;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .map-image-background {
+            width: 100%;
+            height: auto;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .map-graph-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if error_message %}
+            <h1 style="color: #FF5722;">Error</h1>
+            <p style="text-align: center; font-size: 1.1em;">{{ error_message }}</p>
+            <p style="text-align: center;"><a href="/">Volver a buscar</a></p>
+        {% else %}
+            <h1>Ruta para {{ start }} a {{ end }}</h1>
+            
+            <h2>Detalles de la Ruta</h2>
+            <div class="route-details">
+                {% if path_details %}
+                    {% for step in path_details %}
+                        <p>De: {{ step.origin }}</p>
+                        <p>A: {{ step.destination }}</p>
+                        <p>Costo: ${{ step.costo }}</p>
+                        <p>Tiempo: {{ step.tiempo }} minutos</p>
+                        <hr>
+                    {% endfor %}
+                    <p><strong>Costo Total: ${{ total_cost }}</strong></p>
+                    <p><strong>Tiempo Total: {{ total_time }} minutos</strong></p>
+                    <p><strong>Tipo de Ruta Seleccionada: {{ route_type }}</strong></p>
+                    <hr>
+                    <p><strong>Clasificación K-Means:</strong> {{ cluster }}</p>
+
+                {% else %}
+                    <p>No se encontró una ruta disponible.</p>
+                {% endif %}
+            </div>
+            
+            <h2>Visualización de la Ruta</h2>
+            {% if graph_image %}
+            <div class="map-container">
+                <img src="{{ url_for('static', filename='images/ciudad.webp') }}" alt="Mapa de la ciudad" class="map-image-background">
+                
+                <img src="data:image/png;base64,{{ graph_image }}" alt="Visualización del grafo" class="map-graph-overlay">
+            </div>
+            {% endif %}
+        {% endif %}
+
+    </div>
+</body>
+</html>

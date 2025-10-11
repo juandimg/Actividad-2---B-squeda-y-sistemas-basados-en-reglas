@@ -1,0 +1,68 @@
+.map-point {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: red; /* Color rojo para el punto */
+    border-radius: 50%;
+    transform: translate(-50%, -50%); /* Centra el punto */
+    animation: pulse 1.5s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.node-label {
+    position: absolute;
+    top: -20px; /* Posiciona el nombre sobre el punto */
+    white-space: nowrap; /* Evita que el texto se rompa */
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 2px 5px;
+    border-radius: 3px;
+    display: none; /* Oculto por defecto */
+}
+
+/* Muestra el nombre al pasar el mouse */
+.map-point:hover .node-label {
+    display: block;
+}
+
+.map-container {
+    position: relative; /* Contenedor para la superposición */
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.map-image-background {
+    width: 100%;
+    height: auto;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+}
+
+.map-graph-overlay {
+    position: absolute; /* Superpone esta imagen sobre la de fondo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+}

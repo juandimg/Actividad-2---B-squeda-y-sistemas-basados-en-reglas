@@ -1,0 +1,103 @@
+Costo_Ruta,Tiempo_Min,Presupuesto_Usuario,Decision_Final
+1500,10,5000,Aceptable
+2500,15,5000,Aceptable
+3000,20,5000,Aceptable
+4500,30,5000,Aceptable
+5000,40,5000,Aceptable
+5001,45,5000,No Aceptable
+6000,50,5000,No Aceptable
+7500,60,5000,No Aceptable
+10000,80,5000,No Aceptable
+12000,90,5000,No Aceptable
+1000,5,10000,Aceptable
+2000,10,10000,Aceptable
+3500,15,10000,Aceptable
+4800,20,10000,Aceptable
+5000,25,10000,Aceptable
+6500,30,10000,Aceptable
+7200,35,10000,Aceptable
+8500,40,10000,Aceptable
+9900,45,10000,Aceptable
+10000,50,10000,Aceptable
+10001,55,10000,No Aceptable
+11000,60,10000,No Aceptable
+13000,70,10000,No Aceptable
+15000,80,10000,No Aceptable
+20000,100,10000,No Aceptable
+1000,10,20000,Aceptable
+2500,15,20000,Aceptable
+5000,25,20000,Aceptable
+7500,35,20000,Aceptable
+10000,45,20000,Aceptable
+12500,55,20000,Aceptable
+15000,65,20000,Aceptable
+17500,75,20000,Aceptable
+19999,85,20000,Aceptable
+20000,95,20000,Aceptable
+20001,105,20000,No Aceptable
+25000,110,20000,No Aceptable
+30000,120,20000,No Aceptable
+35000,130,20000,No Aceptable
+40000,140,20000,No Aceptable
+4000,20,5000,Aceptable
+8000,65,5000,No Aceptable
+3000,15,5000,Aceptable
+9000,75,5000,No Aceptable
+4999,39,5000,Aceptable
+5500,48,5000,No Aceptable
+3200,22,5000,Aceptable
+6800,52,5000,No Aceptable
+4100,28,5000,Aceptable
+7900,58,5000,No Aceptable
+1500,8,10000,Aceptable
+12500,65,10000,No Aceptable
+2500,12,10000,Aceptable
+14000,75,10000,No Aceptable
+5500,27,10000,Aceptable
+10500,58,10000,No Aceptable
+6800,32,10000,Aceptable
+11500,62,10000,No Aceptable
+8000,38,10000,Aceptable
+17000,85,10000,No Aceptable
+9500,42,10000,Aceptable
+19000,95,10000,No Aceptable
+1200,12,20000,Aceptable
+22000,115,20000,No Aceptable
+3500,18,20000,Aceptable
+28000,125,20000,No Aceptable
+6500,30,20000,Aceptable
+32000,135,20000,No Aceptable
+9000,40,20000,Aceptable
+38000,145,20000,No Aceptable
+11500,52,20000,Aceptable
+21000,108,20000,No Aceptable
+14500,60,20000,Aceptable
+26000,118,20000,No Aceptable
+16800,70,20000,Aceptable
+31000,128,20000,No Aceptable
+18500,80,20000,Aceptable
+36000,138,20000,No Aceptable
+4500,35,5000,Aceptable
+5200,47,5000,No Aceptable
+2100,12,5000,Aceptable
+8800,70,5000,No Aceptable
+4300,32,5000,Aceptable
+11000,85,5000,No Aceptable
+3100,18,5000,Aceptable
+15000,105,5000,No Aceptable
+4600,38,5000,Aceptable
+18000,120,5000,No Aceptable
+2800,16,10000,Aceptable
+11500,60,10000,No Aceptable
+6000,30,10000,Aceptable
+14500,75,10000,No Aceptable
+8200,40,10000,Aceptable
+16500,88,10000,No Aceptable
+9100,48,10000,Aceptable
+18000,98,10000,No Aceptable
+9700,52,10000,Aceptable
+22000,110,10000,No Aceptable
+15000,70,20000,Aceptable
+25000,115,20000,No Aceptable
+18000,80,20000,Aceptable
+30000,130,20000,No Aceptable
